@@ -1,0 +1,15 @@
+{
+  "slow_threshold_ms": 800,
+  "timeout_sec": 10,
+  "interval_sec": 300,
+  "user_agent": "Mozilla/5.0 (compatible; HealthDash/0.1; +local-monitor)",
+  "sites": [
+    {"name": "Yandex", "url": "https://yandex.ru"},
+    {"name": "Google", "url": "https://www.google.com"},
+    {"name": "GitHub", "url": "https://github.com"},
+    {"name": "Practicum", "url": "https://practicum.yandex.ru"},
+    {"name": "Example", "url": "https://example.com"},
+    {"name": "Wikipedia", "url": "https://ru.wikipedia.org"},
+    {"name": "Regex101", "url": "https://regex101.com"}
+  ]
+}
