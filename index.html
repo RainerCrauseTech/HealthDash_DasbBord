@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HealthDash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/app.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div id="splash" aria-hidden="true">
+    <div class="splash-mark">
+      <p class="logo" id="decodeLogo" aria-label="HealthDash"></p>
+      <p class="tagline" id="splashTag">website uptime monitor</p>
+      <div class="splash-bar" id="splashBar"></div>
+    </div>
+  </div>
+
+  <main class="app" id="app">
+    <header class="top">
+      <div class="brand">
+        <h1>Health<span>Dash</span></h1>
+        <p class="sub" id="subtitle">Мониторинг сайтов, загрузка...</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="btnAdd">+ Add website</button>
+        <button class="primary" type="button" id="btnCheck">Check now</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Разделы">
+      <button type="button" class="active" data-view="dashboard">Dashboard</button>
+      <button type="button" data-view="graphs">Graphs</button>
+    </nav>
+
+    <section class="view active" id="view-dashboard">
+      <section class="stats" aria-label="Сводка">
+        <div class="stat">
+          <div class="label">Sites</div>
+          <div class="value" id="statSites">-</div>
+        </div>
+        <div class="stat">
+          <div class="label">UP</div>
+          <div class="value" id="statUp" style="color: var(--up)">-</div>
+        </div>
+        <div class="stat">
+          <div class="label">SLOW</div>
+          <div class="value" id="statSlow" style="color: var(--slow)">-</div>
+        </div>
+        <div class="stat">
+          <div class="label">DOWN</div>
+          <div class="value" id="statDown" style="color: var(--down)">-</div>
+        </div>
+      </section>
+      <section class="grid" id="sitesGrid" aria-label="Сайты"></section>
+    </section>
+
+    <section class="view" id="view-graphs">
+      <div class="graphs-layout" id="graphsLayout"></div>
+    </section>
+
+    <footer class="footer">
+      <span>systemctl: healthdash.service | cron: */5 | HTTP checks</span>
+      <span id="footerMeta">http://127.0.0.1:8080</span>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="modalAdd" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="addTitle">
+      <h3 id="addTitle">Add website</h3>
+      <label>
+        Название
+        <input id="inputName" type="text" placeholder="Yandex" />
+      </label>
+      <label>
+        URL
+        <input id="inputUrl" type="url" placeholder="https://example.com" required />
+      </label>
+      <div class="error" id="addError"></div>
+      <div class="row">
+        <button type="button" id="btnCancelAdd">Отмена</button>
+        <button type="button" class="primary" id="btnSaveAdd">Добавить</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
