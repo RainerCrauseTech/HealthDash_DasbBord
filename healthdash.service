@@ -1,0 +1,14 @@
+[Unit]
+Description=HealthDash website monitor
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/healthdash
+Environment=PYTHONPATH=/opt/healthdash/src
+ExecStart=/opt/healthdash/.venv/bin/python -m healthdash --config /opt/healthdash/configs/sites.json serve --host 0.0.0.0 --port 8080
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
