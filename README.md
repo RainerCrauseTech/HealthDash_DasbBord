@@ -30,7 +30,7 @@ python -m healthdash status
 python -m healthdash serve --host 0.0.0.0 --port 8080
 ```
 
-Открыть в браузере: `http://IP:8080`
+Открыть в браузере: `http://194.87.226.217:8080`
 
 ## systemd
 
