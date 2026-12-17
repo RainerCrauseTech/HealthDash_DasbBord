@@ -1,0 +1,2 @@
+# проверка сайтов каждые 5 минут
+*/5 * * * * cd /opt/healthdash && PYTHONPATH=src /opt/healthdash/.venv/bin/python -m healthdash --config /opt/healthdash/configs/sites.json check-once >> /var/log/healthdash-cron.log 2>&1
